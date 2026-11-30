@@ -4,23 +4,15 @@ astropy
 async_timeout
 attrs
 bokeh
-click                   # for distributed
-cloudpickle             # for distributed
 dask[array,distributed]
 distributed==2026.8.0
 docutils
 heapdict==1.0.1         # for distributed
-jinja2                  # for distributed
 jsonschema
-llvmlite                # for numba
-locket                  # for distributed
 matplotlib
-msgpack                 # for distributed
 numba
 numpy
-packaging               # for distributed
 psutil==7.2.2           # for distributed
-pyyaml                  # for distributed
 scipy
 sortedcontainers
 spead2
@@ -29,8 +21,6 @@ spead2
 tbb==2023.0.0
 tblib==3.2.2            # for distributed
 tcmlib==1.6.0           # for tbb
-toolz                   # for distributed
-tornado                 # for distributed
 zict==3.0.0             # for distributed
 
 katdal @ git+https://github.com/ska-sa/katdal
