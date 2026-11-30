@@ -5,7 +5,7 @@ async_timeout
 attrs
 bokeh
 dask[array,distributed]
-distributed==2026.8.0
+distributed==2026.11.0
 docutils
 heapdict==1.0.1         # for distributed
 jsonschema
