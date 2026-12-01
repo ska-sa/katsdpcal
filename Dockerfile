@@ -26,6 +26,7 @@ LABEL maintainer="sdpdev+katsdpcal@ska.ac.za"
 
 COPY --from=build --chown=kat:kat /home/kat/ve3 /home/kat/ve3
 ENV PATH="$PATH_PYTHON3" VIRTUAL_ENV="$VIRTUAL_ENV_PYTHON3"
+ENV LD_LIBRARY_PATH="/home/kat/ve3/lib"
 # katcp port
 EXPOSE 2048
 # L0 SPEAD
