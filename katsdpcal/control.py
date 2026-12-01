@@ -1149,9 +1149,17 @@ class Pipeline(Task):
         service_kwargs = {}
         if self.bokeh_kwargs:
             service_kwargs['dashboard'] = self.bokeh_kwargs
+        diag = self.diagnostics
+        if diag is None:
+            dashboard_address = None
+        elif isinstance(diag, tuple):
+            host, port = diag
+            dashboard_address = f"{host}:{port}"
+        else:
+            dashboard_address = f"localhost:{diag}"
         cluster = dask.distributed.LocalCluster(
             n_workers=1, threads_per_worker=self.num_workers,
-            processes=False, memory_limit=0, diagnostics_port=self.diagnostics,
+            processes=False, memory_limit=0, dashboard_address=dashboard_address,
             service_kwargs=service_kwargs)
         with cluster, dask.distributed.Client(cluster):
             self._run_impl()
