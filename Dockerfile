@@ -1,20 +1,21 @@
 ARG KATSDPDOCKERBASE_REGISTRY=harbor.sdp.kat.ac.za/dpp
 
-FROM $KATSDPDOCKERBASE_REGISTRY/docker-base-build as build
+FROM $KATSDPDOCKERBASE_REGISTRY/docker-base-build AS build
 
-# Enable Python 3 venv
-ENV PATH="$PATH_PYTHON3" VIRTUAL_ENV="$VIRTUAL_ENV_PYTHON3"
+
 
 # Install python dependencies
-COPY requirements.txt /tmp/install/
-RUN install_pinned.py -r /tmp/install/requirements.txt
+COPY  --chown=kat:kat requirements.txt /tmp/install/
+RUN chmod -R 777 /tmp/install
+RUN uv pip install --no-deps -r /tmp/install/requirements.txt&&\
+    uv pip check
 
 # Install the current package
 COPY --chown=kat:kat . /tmp/install/katsdpcal
-WORKDIR /tmp/install/katsdpcal
-RUN python ./setup.py clean
-RUN pip install --no-deps .
-RUN pip check
+
+RUN cd /tmp/install/katsdpcal && \
+    uv pip install --no-deps . && \
+    uv pip check
 
 WORKDIR /tmp
 
@@ -25,7 +26,7 @@ LABEL maintainer="sdpdev+katsdpcal@ska.ac.za"
 
 COPY --from=build --chown=kat:kat /home/kat/ve3 /home/kat/ve3
 ENV PATH="$PATH_PYTHON3" VIRTUAL_ENV="$VIRTUAL_ENV_PYTHON3"
-
+ENV LD_LIBRARY_PATH="/home/kat/ve3/lib"
 # katcp port
 EXPOSE 2048
 # L0 SPEAD
